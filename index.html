@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Image Captioning Demo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Image Captioning Demo</h1>
+
+    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+      <label class="file-label">
+        Choose an image
+        <input type="file" name="image" accept="image/*" required>
+      </label>
+      <button type="submit" class="btn">Generate Caption</button>
+    </form>
+
+    {% if image_url %}
+    <div class="result">
+      <div class="img-box">
+        <img src="{{ image_url }}" alt="Uploaded image">
+      </div>
+      <div class="caption-box">
+        <h2>Generated Caption</h2>
+        <p class="caption">{{ caption }}</p>
+      </div>
+    </div>
+    {% else %}
+    <div class="hint">
+      <p>Upload an image and BLIP will generate a caption for it.</p>
+    </div>
+    {% endif %}
+
+    <footer>
+      <p>Model: Salesforce/blip-image-captioning-base</p>
+    </footer>
+  </div>
+</body>
+</html>
